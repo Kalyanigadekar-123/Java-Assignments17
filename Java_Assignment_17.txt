@@ -1,0 +1,117 @@
+1) What is a functional interface?
+A functional interface in Java is an interface that contains exactly one abstract method. It is mainly used to implement lambda expressions and method references introduced in Java 8. Even though it has only one abstract method, it can contain multiple default and static methods. The @FunctionalInterface annotation is used to indicate that the interface is intended to be functional, and it helps the compiler generate an error if more than one abstract method is declared. Functional interfaces improve code readability and support functional programming concepts in Java.
+2) What is the for-each loop used for?
+The for-each loop is used to iterate over elements of arrays and collections in a simple and readable way. It eliminates the need for an index variable and directly accesses each element one by one. This loop is especially useful when we only need to read the values and do not require the position of elements. It reduces the chances of errors such as index out-of-bounds and makes the program shorter and easier to understand.
+3) What is the difference between break and continue?
+The break and continue statements are used to control the flow of loops in Java. The break statement immediately stops the execution of the loop and transfers control to the statement following the loop. It can also be used inside a switch statement. On the other hand, the continue statement skips the current iteration of the loop and moves control to the next iteration without terminating the loop completely. Therefore, break ends the loop entirely, while continue only skips one cycle of execution.
+4) Explain if-else and switch statements.
+The if-else statement is a conditional statement used to execute a block of code based on whether a given condition evaluates to true or false. It is suitable when dealing with complex conditions or ranges of values. Multiple else-if blocks can be used to check several conditions. The switch statement, however, is used when a variable needs to be compared against multiple constant values. It makes the code more organized and readable when there are many fixed options to check, such as menu selections or days of the week.
+5) What is an enhanced for loop?
+An enhanced for loop, also known as a for-each loop, is a simplified version of the traditional for loop introduced in Java 5. It is specifically designed for traversing arrays and collection objects easily. This loop automatically iterates through each element without requiring initialization, condition checking, or increment operations. It improves code readability and reduces programming errors, but it does not allow direct modification of elements or reverse traversal.
+1) Program to Demonstrate Method Overriding
+class Animal {
+    void sound() {
+        System.out.println("Animal makes sound");
+    }
+}
+
+class Dog extends Animal {
+    @Override
+    void sound() {
+        System.out.println("Dog barks");
+    }
+}
+
+public class MethodOverridingDemo {
+    public static void main(String[] args) {
+        Animal a = new Dog();
+        a.sound();
+    }
+}
+
+2) Program to Demonstrate Method Overloading
+
+class Calculator {
+
+    int add(int a, int b) {
+        return a + b;
+    }
+
+    int add(int a, int b, int c) {
+        return a + b + c;
+    }
+}
+
+public class MethodOverloadingDemo {
+    public static void main(String[] args) {
+        Calculator obj = new Calculator();
+        System.out.println(obj.add(10, 20));
+        System.out.println(obj.add(10, 20, 30));
+    }
+}
+3) Program to Implement Abstract Class
+
+abstract class Shape {
+    abstract void draw();
+}
+
+class Circle extends Shape {
+    void draw() {
+        System.out.println("Drawing Circle");
+    }
+}
+
+public class AbstractDemo {
+    public static void main(String[] args) {
+        Shape s = new Circle();
+        s.draw();
+    }
+}
+
+4) Program to Implement Interface
+interface Vehicle {
+    void start();
+}
+
+class Car implements Vehicle {
+    public void start() {
+        System.out.println("Car starts with key");
+    }
+}
+
+public class InterfaceDemo {
+    public static void main(String[] args) {
+        Vehicle v = new Car();
+        v.start();
+    }
+}
+5) Program to Implement Multiple Inheritance using Interfaces
+interface Father {
+    void property();
+}
+
+interface Mother {
+    void care();
+}
+
+class Child implements Father, Mother {
+
+    public void property() {
+        System.out.println("Child gets father's property");
+    }
+
+    public void care() {
+        System.out.println("Child gets mother's care");
+    }
+}
+
+public class MultipleInheritanceDemo {
+    public static void main(String[] args) {
+        Child c = new Child();
+        c.property();
+        c.care();
+    }
+}
+
+
+
